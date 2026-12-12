@@ -20,6 +20,7 @@ package git.prayoadmii.viaproxyplus.plugins;
 import java.io.File;
 import java.net.URLClassLoader;
 import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -73,7 +74,13 @@ public abstract class ViaProxyPlugin {
     }
 
     public final List<String> getDepends() {
-        return Collections.unmodifiableList((List<String>) this.viaProxyYaml.getOrDefault("depends", Collections.emptyList()));
+        final Object depends = this.viaProxyYaml.getOrDefault("depends", Collections.emptyList());
+        if (!(depends instanceof List<?> dependsList)) return Collections.emptyList();
+        final List<String> result = new ArrayList<>(dependsList.size());
+        for (Object dependency : dependsList) {
+            if (dependency instanceof String dependencyName) result.add(dependencyName);
+        }
+        return Collections.unmodifiableList(result);
     }
 
     public final URLClassLoader getClassLoader() {

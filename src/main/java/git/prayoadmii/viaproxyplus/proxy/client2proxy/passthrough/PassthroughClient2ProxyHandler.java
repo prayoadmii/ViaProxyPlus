@@ -72,6 +72,7 @@ public class PassthroughClient2ProxyHandler extends SimpleChannelInboundHandler<
         ExceptionUtil.handleNettyException(ctx, cause, null, true);
     }
 
+    @SuppressWarnings("unchecked")
     protected void connectToServer(final Channel c2pChannel) {
         final Supplier<ChannelHandler> handlerSupplier = () -> ViaProxy.EVENT_MANAGER.call(new Proxy2ServerHandlerCreationEvent(new PassthroughProxy2ServerHandler(), true)).getHandler();
         final LegacyProxyConnection proxyConnection = new LegacyProxyConnection(new PassthroughProxy2ServerChannelInitializer(handlerSupplier), c2pChannel);

@@ -29,6 +29,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import java.util.UUID;
 
 @Mixin(value = EntityPacketRewriter1_20_5.class, remap = false)
+@SuppressWarnings("deprecation")
 public abstract class MixinEntityPacketRewriter1_20_5 {
 
     @Shadow

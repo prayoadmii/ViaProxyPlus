@@ -23,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 @Mixin(value = WorldPacketRewriter1_16_2.class, remap = false)
+@SuppressWarnings("deprecation")
 public abstract class MixinWorldPacketRewriter1_16_2 {
 
     @ModifyConstant(method = "lambda$register$0", constant = @Constant(intValue = 16))

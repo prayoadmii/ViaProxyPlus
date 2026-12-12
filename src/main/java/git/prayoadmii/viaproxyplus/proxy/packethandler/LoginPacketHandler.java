@@ -96,7 +96,7 @@ public class LoginPacketHandler extends PacketHandler {
                 proxyConnection.setGameProfile(new GameProfile(GameProfileUtil.getOfflinePlayerUuid(loginHelloPacket.name), loginHelloPacket.name));
             }
 
-            if (ViaProxy.getConfig().isProxyOnlineMode() && !ViaProxy.EVENT_MANAGER.call(new ShouldVerifyOnlineModeEvent(this.proxyConnection)).isCancelled()) {
+            if (ViaProxy.getConfig().getFrontend().isOnlineMode() && !ViaProxy.EVENT_MANAGER.call(new ShouldVerifyOnlineModeEvent(this.proxyConnection)).isCancelled()) {
                 if (this.proxyConnection.getClientVersion().newerThanOrEqualTo(ProtocolVersion.v26_4)) {
                     this.clientKeyPair = SessionKeys26_4.createKeyPair();
                     this.clientSalt = SessionKeys26_4.createSalt();

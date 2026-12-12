@@ -701,19 +701,27 @@ public class ViaProxyConfig {
             this.move(loadedValues, "log-client-status-requests", "frontend", "log-client-status-requests");
         }
 
+        @SuppressWarnings("unchecked")
         private void move(final Map<String, Object> loadedValues, final String oldKey, final String newSection, final String newKey) {
             if (loadedValues.containsKey(oldKey)) {
                 final Object value = loadedValues.remove(oldKey);
-                final Map<String, Object> sectionMap = (Map<String, Object>) loadedValues.computeIfAbsent(newSection, k -> new HashMap<>());
+                final Object sectionValue = loadedValues.computeIfAbsent(newSection, k -> new HashMap<>());
+                if (!(sectionValue instanceof Map)) return;
+                final Map<String, Object> sectionMap = (Map<String, Object>) sectionValue;
                 sectionMap.put(newKey, value);
             }
         }
 
+        @SuppressWarnings("unchecked")
         private void move(final Map<String, Object> loadedValues, final String oldKey, final String newSection, final String newSubSection, final String newKey) {
             if (loadedValues.containsKey(oldKey)) {
                 final Object value = loadedValues.remove(oldKey);
-                final Map<String, Object> sectionMap = (Map<String, Object>) loadedValues.computeIfAbsent(newSection, k -> new HashMap<>());
-                final Map<String, Object> subSectionMap = (Map<String, Object>) sectionMap.computeIfAbsent(newSubSection, k -> new HashMap<>());
+                final Object sectionValue = loadedValues.computeIfAbsent(newSection, k -> new HashMap<>());
+                if (!(sectionValue instanceof Map)) return;
+                final Map<String, Object> sectionMap = (Map<String, Object>) sectionValue;
+                final Object subSectionValue = sectionMap.computeIfAbsent(newSubSection, k -> new HashMap<>());
+                if (!(subSectionValue instanceof Map)) return;
+                final Map<String, Object> subSectionMap = (Map<String, Object>) subSectionValue;
                 subSectionMap.put(newKey, value);
             }
         }

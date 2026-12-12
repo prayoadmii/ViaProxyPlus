@@ -118,6 +118,7 @@ public class ProtocolTranslator {
         }
     }
 
+    @SuppressWarnings("unchecked")
     private static void patchConfigs() {
         try {
             final YamlConfigPatcher configPatcher = new YamlConfigPatcher(new File(ViaProxy.getCwd(), "viaversion.yml"));
@@ -128,10 +129,14 @@ public class ProtocolTranslator {
             config.putIfAbsent("send-player-details", false);
             config.putIfAbsent("backup-nested-items", true);
             config.putIfAbsent("ignore-1_20_5-1_21_4-click-items", false);
-            final Map<String, Object> packetLimiter = (Map<String, Object>) config.computeIfAbsent("packet-limiter", k -> new LinkedHashMap<>());
+            Object packetLimiterValue = config.computeIfAbsent("packet-limiter", k -> new LinkedHashMap<>());
+            if (!(packetLimiterValue instanceof Map)) packetLimiterValue = new LinkedHashMap<>();
+            final Map<String, Object> packetLimiter = (Map<String, Object>) packetLimiterValue;
             packetLimiter.putIfAbsent("max-per-second", 1400);
             packetLimiter.putIfAbsent("sustained-max-per-second", 400);
-            final Map<String, Object> logging = (Map<String, Object>) config.computeIfAbsent("logging", k -> new LinkedHashMap<>());
+            Object loggingValue = config.computeIfAbsent("logging", k -> new LinkedHashMap<>());
+            if (!(loggingValue instanceof Map)) loggingValue = new LinkedHashMap<>();
+            final Map<String, Object> logging = (Map<String, Object>) loggingValue;
             logging.putIfAbsent("log-text-component-conversion-errors", true);
             logging.putIfAbsent("log-other-conversion-warnings", true);
             configPatcher.write();

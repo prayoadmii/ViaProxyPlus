@@ -46,6 +46,7 @@ import java.util.Map;
 import java.util.UUID;
 
 @Mixin(value = ItemPacketRewriter1_9.class, remap = false)
+@SuppressWarnings("deprecation")
 public abstract class MixinItemPacketRewriter1_9 extends ItemRewriter<ClientboundPackets1_8, ServerboundPackets1_9, Protocol1_8To1_9> {
 
     @Unique

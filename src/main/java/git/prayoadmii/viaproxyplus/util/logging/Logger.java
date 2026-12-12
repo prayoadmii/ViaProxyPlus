@@ -29,10 +29,11 @@ import java.io.PrintStream;
 import java.net.SocketAddress;
 import java.util.Locale;
 
+@SuppressWarnings("deprecation")
 public class Logger {
 
     static {
-        PluginManager.addPackage("git.prayoadmii.viaproxyplus.util.logging");
+        PluginManager.addPackages(java.util.Collections.singleton("git.prayoadmii.viaproxyplus.util.logging"));
     }
 
     public static final org.apache.logging.log4j.Logger LOGGER = LogManager.getLogger("ViaProxy");

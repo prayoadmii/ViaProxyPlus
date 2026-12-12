@@ -343,9 +343,9 @@ public class ViaProxy {
 
             EVENT_MANAGER.call(new ProxyStartEvent());
 
-            Logger.LOGGER.info("Binding proxy server to " + AddressUtil.toString(CONFIG.getBindAddress()));
+            Logger.LOGGER.info("Binding proxy server to " + AddressUtil.toString(CONFIG.getFrontend().getBindAddress()));
 
-            currentProxyServer.bind(CONFIG.getBindAddress(), false);
+            currentProxyServer.bind(CONFIG.getFrontend().getBindAddress(), false);
         } catch (Throwable e) {
             currentProxyServer = null;
 

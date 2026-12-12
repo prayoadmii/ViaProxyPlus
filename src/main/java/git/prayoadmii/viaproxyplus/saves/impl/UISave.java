@@ -96,9 +96,11 @@ public class UISave extends AbstractSave {
                 Integer value = Integer.valueOf(this.values.get(key));
                 if (spinner.getModel() instanceof SpinnerNumberModel) {
                     SpinnerNumberModel model = (SpinnerNumberModel) spinner.getModel();
-                    Comparable<Integer> minimum = (Comparable<Integer>) model.getMinimum();
-                    Comparable<Integer> maximum = (Comparable<Integer>) model.getMaximum();
-                    if (minimum.compareTo(value) <= 0 && maximum.compareTo(value) >= 0) spinner.setValue(value);
+                    final Object minimum = model.getMinimum();
+                    final Object maximum = model.getMaximum();
+                    if (minimum instanceof Number min && maximum instanceof Number max && min.intValue() <= value && max.intValue() >= value) {
+                        spinner.setValue(value);
+                    }
                 } else {
                     spinner.setValue(value);
                 }

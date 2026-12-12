@@ -58,7 +58,7 @@ public class HAProxyUtil {
             final InetAddress[] addresses = InetAddress.getAllByName(host);
             for (InetAddress addr : addresses) {
                 if (addressClass.isInstance(addr)) {
-                    return (T) addr;
+                    return addressClass.cast(addr);
                 }
             }
         } catch (UnknownHostException e) {

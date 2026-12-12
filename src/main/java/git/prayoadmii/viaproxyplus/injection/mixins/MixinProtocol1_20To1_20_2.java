@@ -28,6 +28,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = Protocol1_20To1_20_2.class, remap = false)
+@SuppressWarnings("deprecation")
 public abstract class MixinProtocol1_20To1_20_2 {
 
     @Inject(method = "lambda$queueServerboundPacket$13", at = @At("HEAD"), cancellable = true)

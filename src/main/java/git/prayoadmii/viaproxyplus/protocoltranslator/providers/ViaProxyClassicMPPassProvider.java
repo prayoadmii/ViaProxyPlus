@@ -48,7 +48,12 @@ public class ViaProxyClassicMPPassProvider extends ClassicMpPassProvider {
                 } catch (Throwable e) {
                     throw new RuntimeException("Failed to get external IP address!", e);
                 }
-                final byte[] hash = Hashing.sha1().hashString(externalIp.strip(), StandardCharsets.UTF_8).asBytes();
+                final byte[] hash;
+                try {
+                    hash = java.security.MessageDigest.getInstance("SHA-1").digest(externalIp.strip().getBytes(StandardCharsets.UTF_8));
+                } catch (java.security.NoSuchAlgorithmException e) {
+                    throw new RuntimeException(e);
+                }
                 Via.getManager().getProviders().get(OldAuthProvider.class).sendAuthRequest(user, HexFormat.of().formatHex(hash));
             } catch (Throwable e) {
                 Via.getPlatform().getLogger().log(Level.WARNING, "An unknown error occurred while authenticating with BetaCraft", e);

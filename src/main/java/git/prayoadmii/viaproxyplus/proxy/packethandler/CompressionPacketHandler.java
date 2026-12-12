@@ -33,6 +33,7 @@ import git.prayoadmii.viaproxyplus.proxy.util.ChannelUtil;
 
 import java.util.List;
 
+@SuppressWarnings("unchecked")
 public class CompressionPacketHandler extends PacketHandler {
 
     private int serverCompressionThreshold = -1;
@@ -48,6 +49,7 @@ public class CompressionPacketHandler extends PacketHandler {
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public boolean handleC2P(Packet packet, List<ChannelFutureListener> listeners) {
         if (packet instanceof C2SLoginAcknowledgedPacket && this.proxyConnection.getClientVersion().newerThanOrEqualTo(ProtocolVersion.v26_4)) {
             this.proxyConnection.getC2P().attr(MCPipeline.COMPRESSION_THRESHOLD_ATTRIBUTE_KEY).set(this.clientCompressionThreshold);
