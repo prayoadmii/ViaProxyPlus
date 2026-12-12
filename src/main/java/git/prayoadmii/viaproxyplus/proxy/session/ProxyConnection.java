@@ -66,6 +66,7 @@ public class ProxyConnection extends NetClient {
     private C2SLoginHelloPacket loginHelloPacket;
     private String clientUsername;
     private Key storedSecretKey;
+    private AESEncryption pendingEncryption;
 
     private UserConnection userConnection;
     private UserOptions userOptions;
@@ -172,6 +173,14 @@ public class ProxyConnection extends NetClient {
 
     public void setKeyForPreNettyEncryption(final Key key) {
         this.storedSecretKey = key;
+    }
+
+    public AESEncryption getPendingEncryption() {
+        return this.pendingEncryption;
+    }
+
+    public void setPendingEncryption(final AESEncryption encryption) {
+        this.pendingEncryption = encryption;
     }
 
     public void enablePreNettyEncryption() throws GeneralSecurityException {
