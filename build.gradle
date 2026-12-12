@@ -147,6 +147,5 @@ downgradeJar {
     archiveClassifier = null
     archiveVersion = project.version + "+java8"
 }
-build.finalizedBy("downgradeJar")
 
 tasks.javadoc.enabled = false
