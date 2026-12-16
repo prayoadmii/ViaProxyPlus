@@ -4,6 +4,7 @@ plugins {
     id "base.application-conventions"
     id "base.fill-build-constants"
     id "viaproxy.publishing-conventions"
+    
     id "net.raphimc.class-token-replacer" version "1.1.7"
     id "xyz.wagyourtail.jvmdowngrader" version "2.0.1"
 }
@@ -75,46 +76,58 @@ dependencies {
     includeInJar "org.apache.logging.log4j:log4j-core:2.26.1"
     includeInJar "org.apache.logging.log4j:log4j-slf4j2-impl:2.26.1"
     includeInJar "org.jline:jansi:4.7.1"
+
     includeInJar("com.mojang:authlib:9.0.75") {
         exclude group: "org.slf4j", module: "slf4j-api"
     }
+
     includeInJar "net.lenni0451.classtransform:mixinstranslator:1.15.2-20261211.190714-2"
     includeInJar "net.lenni0451.classtransform:mixinsdummy:1.15.2-20261211.190714-2"
     includeInJar "net.lenni0451.classtransform:additionalclassprovider:1.15.2-20261211.190714-2"
     includeInJar "net.lenni0451:Reflect:1.6.4"
     includeInJar "net.lenni0451:LambdaEvents:2.4.2"
+
     includeInJar("net.lenni0451:MCPing:1.4.5-20260920.192552-4") {
         exclude group: "com.google.code.gson", module: "gson"
     }
+
     includeInJar "net.lenni0451.commons:swing:1.9.2"
     includeInJar "net.lenni0451.commons:brigadier:1.9.2"
     includeInJar "net.lenni0451.commons:unchecked:1.9.2"
+
     includeInJar("net.raphimc.netminecraft:all:3.1.8") {
         exclude group: "com.google.code.gson", module: "gson"
     }
+
     includeInJar("io.netty:netty-codec-haproxy:4.2.22.Final") {
         transitive = false
     }
+
     includeInJar("io.netty:netty-handler-proxy:4.2.22.Final") {
         transitive = false
     }
+
     includeInJar("io.netty:netty-codec-socks:4.2.22.Final") {
         transitive = false
     }
+
     includeInJar("net.raphimc:MinecraftAuth:5.0.3-20260923.192703-2") {
         exclude group: "com.google.code.gson", module: "gson"
     }
+
     includeInJar("org.cloudburstmc.netty:netty-transport-nethernet:2.0.0.CR6-20261203.181844-28") {
         exclude group: "io.netty"
         exclude group: "org.bouncycastle"
         exclude group: "dev.opencollab:libdatachannel-java"
     }
+
     includeInJar "dev.opencollab:libdatachannel-java-arch-detect:0.24.6.0-20261201.112142-16"
     includeInJar "gs.mclo:api:6.2.1"
     includeInJar "net.lenni0451.optconfig:cli:2.0.1-20261211.193424-2"
     includeInJar "javazoom:jlayer:1.0.1"
 
     includeInJarJ8(compileOnly("xyz.wagyourtail.jvmdowngrader:jvmdowngrader:2.0.1"))
+
     includeInJarJ8 "xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:2.0.1:downgraded-8"
 }
 
@@ -132,8 +145,10 @@ jar {
 
 downgradeJar {
     dependsOn(configurations.includeInJarJ8)
+
     from {
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
         configurations.includeInJarJ8.collect {
             zipTree(it)
         }
@@ -143,7 +158,9 @@ downgradeJar {
 
     downgradeTo = JavaVersion.VERSION_1_8
     multiReleaseOriginal = true
+
     ignoreWarningsIn.add("net/lenni0451/commons/httpclient/executor/HttpClientExecutor")
+
     archiveClassifier = null
     archiveVersion = project.version + "+java8"
 }
