@@ -4,7 +4,7 @@ plugins {
     id "base.application-conventions"
     id "base.fill-build-constants"
     id "viaproxy.publishing-conventions"
-    
+
     id "net.raphimc.class-token-replacer" version "1.1.7"
     id "xyz.wagyourtail.jvmdowngrader" version "2.0.1"
 }
@@ -23,6 +23,7 @@ repositories {
             includeGroupByRegex "net\\.raphimc(\\..+)?"
         }
     }
+    
     maven {
         name = "Lenni0451"
         url = "https://maven.lenni0451.net/everything"
@@ -32,6 +33,7 @@ repositories {
             includeGroupByRegex "net\\.raphimc(\\..+)?"
         }
     }
+
     maven {
         name = "OpenCollab Snapshots"
         url = "https://repo.opencollab.dev/maven-snapshots"
@@ -41,6 +43,7 @@ repositories {
             includeGroup "dev.opencollab"
         }
     }
+
     maven {
         name = "Minecraft Libraries"
         url = "https://libraries.minecraft.net"
@@ -49,6 +52,7 @@ repositories {
             includeGroup "com.mojang"
         }
     }
+
     maven {
         name = "Jitpack"
         url = "https://jitpack.io"
