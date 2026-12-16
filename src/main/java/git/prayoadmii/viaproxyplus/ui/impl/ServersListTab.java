@@ -218,7 +218,7 @@ public class ServersListTab extends UITab {
 
             final ServerEntry server = existing == null
                     ? new ServerEntry(name, address)
-                    : new ServerEntry(name, existing.getAddress(), existing.getIconData(), existing.acceptsTextures(), existing.isHidden());
+                    : new ServerEntry(name, existing.getAddress(), existing.getIconData(), existing.acceptsTextures(), existing.isHidden(), existing.getAcceptedCodeOfConduct(), existing.preventsChatReports());
             if (existing != null && existing.getAddress().equals(address)) server.setMotd(existing.getMotd());
             server.setAddress(address);
             return server;

@@ -25,6 +25,7 @@ import git.prayoadmii.viaproxyplus.ViaProxy;
 import net.lenni0451.mcping.MCPing;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -113,12 +114,20 @@ public class ServersSave {
             entry.putBoolean("acceptTextures", server.acceptsTextures());
             entry.putBoolean("hidden", server.isHidden());
             if (server.getIconData() != null && !server.getIconData().isBlank()) {
-                entry.putString("icon", server.getIconData());
+                final String iconData = server.getIconData();
+                final int dataPrefix = iconData.startsWith("data:") ? iconData.indexOf(',') : -1;
+                entry.putString("icon", dataPrefix >= 0 ? iconData.substring(dataPrefix + 1) : iconData);
+            }
+            if (server.getAcceptedCodeOfConduct() != null) {
+                entry.putInt("acceptedCodeOfConduct", server.getAcceptedCodeOfConduct());
+            }
+            if (server.preventsChatReports() != null) {
+                entry.putBoolean("preventsChatReports", server.preventsChatReports());
             }
             serverList.add(entry);
         }
         root.put("servers", serverList);
-        NBTIO.writer().write(this.file, root, true);
+        NBTIO.writer().named().write(this.file, root, false);
     }
 
     public List<ServerEntry> importServers(final Path file) throws IOException {
@@ -126,13 +135,8 @@ public class ServersSave {
     }
 
     private static List<ServerEntry> readServers(final Path file) throws IOException {
-        final CompoundTag root = NBTIO.reader(CompoundTag.class)
-                .tagLimiter(TagLimiter.create(MAX_NBT_BYTES, MAX_NBT_DEPTH))
-                .read(file, true);
+        final CompoundTag root = readRoot(file, isGzipCompressed(file));
         final ListTag<CompoundTag> serverList = root.getListTag("servers", CompoundTag.class);
-        if (serverList == null) {
-            throw new IOException("The file does not contain a Minecraft server list");
-        }
 
         final List<ServerEntry> entries = new ArrayList<>();
         for (CompoundTag tag : serverList) {
@@ -146,13 +150,45 @@ public class ServersSave {
                         address,
                         tag.getString("icon", null),
                         tag.getBoolean("acceptTextures", true),
-                        tag.getBoolean("hidden", false)
+                        tag.getBoolean("hidden", false),
+                        tag.contains("acceptedCodeOfConduct") ? tag.getInt("acceptedCodeOfConduct") : null,
+                        tag.contains("preventsChatReports") ? tag.getBoolean("preventsChatReports") : null
                 ));
             } catch (IllegalArgumentException e) {
                 git.prayoadmii.viaproxyplus.util.logging.Logger.LOGGER.warn("Skipping an invalid server address in {}", file, e);
             }
         }
         return entries;
+    }
+
+    private static boolean isGzipCompressed(final Path file) throws IOException {
+        try (InputStream input = Files.newInputStream(file)) {
+            return input.read() == 0x1f && input.read() == 0x8b;
+        }
+    }
+
+    private static CompoundTag readRoot(final Path file, final boolean gzipCompressed) throws IOException {
+        IOException namedReadError = null;
+        try {
+            final CompoundTag namedRoot = NBTIO.reader(CompoundTag.class)
+                    .tagLimiter(TagLimiter.create(MAX_NBT_BYTES, MAX_NBT_DEPTH))
+                    .named()
+                    .read(file, gzipCompressed);
+            if (namedRoot.getListTag("servers", CompoundTag.class) != null) return namedRoot;
+        } catch (IOException e) {
+            namedReadError = e;
+        }
+
+        try {
+            final CompoundTag unnamedRoot = NBTIO.reader(CompoundTag.class)
+                    .tagLimiter(TagLimiter.create(MAX_NBT_BYTES, MAX_NBT_DEPTH))
+                    .read(file, gzipCompressed);
+            if (unnamedRoot.getListTag("servers", CompoundTag.class) != null) return unnamedRoot;
+        } catch (IOException e) {
+            if (namedReadError != null) e.addSuppressed(namedReadError);
+            throw e;
+        }
+        throw new IOException("The file does not contain a Minecraft server list", namedReadError);
     }
 
 }

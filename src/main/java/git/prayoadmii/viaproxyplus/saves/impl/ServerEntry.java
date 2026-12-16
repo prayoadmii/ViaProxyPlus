@@ -32,20 +32,32 @@ public class ServerEntry {
     private String iconData;
     private final boolean acceptTextures;
     private final boolean hidden;
+    private final Integer acceptedCodeOfConduct;
+    private final Boolean preventsChatReports;
     private String motd = "";
     private Icon icon;
     private boolean iconLoaded;
 
     public ServerEntry(final String name, final String address) {
-        this(name, address, null, true, false);
+        this(name, address, null, true, false, null);
     }
 
     public ServerEntry(final String name, final String address, final String iconData, final boolean acceptTextures, final boolean hidden) {
+        this(name, address, iconData, acceptTextures, hidden, null);
+    }
+
+    public ServerEntry(final String name, final String address, final String iconData, final boolean acceptTextures, final boolean hidden, final Integer acceptedCodeOfConduct) {
+        this(name, address, iconData, acceptTextures, hidden, acceptedCodeOfConduct, null);
+    }
+
+    public ServerEntry(final String name, final String address, final String iconData, final boolean acceptTextures, final boolean hidden, final Integer acceptedCodeOfConduct, final Boolean preventsChatReports) {
         this.name = name;
         this.address = address;
         this.iconData = iconData;
         this.acceptTextures = acceptTextures;
         this.hidden = hidden;
+        this.acceptedCodeOfConduct = acceptedCodeOfConduct;
+        this.preventsChatReports = preventsChatReports;
     }
 
     public String getName() {
@@ -84,6 +96,14 @@ public class ServerEntry {
 
     public boolean isHidden() {
         return this.hidden;
+    }
+
+    public Integer getAcceptedCodeOfConduct() {
+        return this.acceptedCodeOfConduct;
+    }
+
+    public Boolean preventsChatReports() {
+        return this.preventsChatReports;
     }
 
     public String getMotd() {
