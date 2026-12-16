@@ -6,6 +6,7 @@
 + Changed Splash Screen Logo
 + Added Plugins Management Screen
 + Added Players Management Screen
++ Added Servers List (Idea By The Issue https://github.com/ViaVersion/ViaProxy/issues/733 On Upstream)
 
 - All Other Translations Are Removed :P
 - Java 8 Build Are Disabled (May Be Removed)

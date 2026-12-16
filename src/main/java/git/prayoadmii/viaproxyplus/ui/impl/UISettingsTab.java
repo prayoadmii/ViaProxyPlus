@@ -19,7 +19,6 @@ package git.prayoadmii.viaproxyplus.ui.impl;
 
 import net.lenni0451.commons.swing.GBC;
 import git.prayoadmii.viaproxyplus.ui.I18n;
-import git.prayoadmii.viaproxyplus.ui.SoundManager;
 import git.prayoadmii.viaproxyplus.ui.UITab;
 import git.prayoadmii.viaproxyplus.ui.ViaProxyWindow;
 import git.prayoadmii.viaproxyplus.ui.elements.LinkLabel;

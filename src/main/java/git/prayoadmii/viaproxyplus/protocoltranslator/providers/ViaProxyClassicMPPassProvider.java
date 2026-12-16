@@ -17,7 +17,6 @@
  */
 package git.prayoadmii.viaproxyplus.protocoltranslator.providers;
 
-import com.google.common.hash.Hashing;
 import com.viaversion.viaversion.api.Via;
 import com.viaversion.viaversion.api.connection.UserConnection;
 import net.lenni0451.commons.httpclient.HttpClient;

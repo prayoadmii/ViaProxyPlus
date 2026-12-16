@@ -9,6 +9,8 @@
 
 **You Can Build Java 8 Jar By Clone This Repository And Run `./gradlew downgradeJar`**
 
+**But Really Highly Recommended To Update Your Java To Java 25**
+
 ---
 
 ### **Screenshots**
