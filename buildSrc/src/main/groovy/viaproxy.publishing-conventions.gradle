@@ -9,11 +9,11 @@ publishing {
             pom {
                 name = "ViaProxyPlus"
                 description = "Standalone Via* Proxy Software That Allow Players To Join EVERY Minecraft Server Versions From Classic, Alpha, Beta To Release AND EVEN BEDROCK With Some New Features PrayoadMii's Was Added!"
-                url = "https://github.com/prayoadmii/ViaProxyPlus"
+                url = "https://github.com/prayoadmii-software/ViaProxyPlus"
                 licenses {
                     license {
                         name = "GPL-3.0 License"
-                        url = "https://github.com/prayoadmii/ViaProxyPlus/blob/main/LICENSE"
+                        url = "https://github.com/prayoadmii-software/ViaProxyPlus/blob/main/LICENSE"
                     }
                 }
                 developers {
@@ -22,9 +22,9 @@ publishing {
                     }
                 }
                 scm {
-                    connection = "scm:git:git://github.com/prayoadmii/ViaProxyPlus.git"
-                    developerConnection = "scm:git:ssh://github.com/prayoadmii/ViaProxyPlus.git"
-                    url = "https://github.com/prayoadmii/ViaProxyPlus.git"
+                    connection = "scm:git:git://github.com/prayoadmii-software/ViaProxyPlus.git"
+                    developerConnection = "scm:git:ssh://github.com/prayoadmii-software/ViaProxyPlus.git"
+                    url = "https://github.com/prayoadmii-software/ViaProxyPlus.git"
                 }
             }
         }
