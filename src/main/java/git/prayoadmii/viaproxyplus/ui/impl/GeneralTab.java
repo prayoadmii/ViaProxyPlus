@@ -52,6 +52,7 @@ import java.net.URISyntaxException;
 public class GeneralTab extends UITab {
 
     JTextField serverAddress;
+    private JButton saveServerButton;
     JComboBox<ProtocolVersion> serverVersion;
     JComboBox<ViaProxyConfig.AuthMethod> authMethod;
     JCheckBox betaCraftAuth;
@@ -105,7 +106,17 @@ public class GeneralTab extends UITab {
             this.serverAddress = new JTextField();
             this.serverAddress.setToolTipText(I18n.get("tab.general.server_address.tooltip"));
             ViaProxy.getSaveManager().uiSave.loadTextField("server_address", this.serverAddress);
-            GBC.create(body).grid(0, gridy++).weightx(1).insets(0, BORDER_PADDING, 0, BORDER_PADDING).fill(GBC.HORIZONTAL).add(this.serverAddress);
+            final JPanel serverAddressPanel = new JPanel(new BorderLayout(BORDER_PADDING, 0));
+            serverAddressPanel.add(this.serverAddress, BorderLayout.CENTER);
+            this.saveServerButton = new JButton(I18n.get("tab.general.save_server_to_list"));
+            this.saveServerButton.addActionListener(event -> {
+                final String name = JOptionPane.showInputDialog(this.viaProxyWindow, I18n.get("tab.servers_list.enter_name"), I18n.get("tab.general.save_server_to_list"), JOptionPane.PLAIN_MESSAGE);
+                if (name != null && !name.trim().isEmpty()) {
+                    this.viaProxyWindow.serversListTab.addCurrentServer(name.trim());
+                }
+            });
+            serverAddressPanel.add(this.saveServerButton, BorderLayout.EAST);
+            GBC.create(body).grid(0, gridy++).weightx(1).insets(0, BORDER_PADDING, 0, BORDER_PADDING).fill(GBC.HORIZONTAL).add(serverAddressPanel);
         }
         {
             JLabel serverVersionLabel = new JLabel(I18n.get("tab.general.server_version.label"));
@@ -201,6 +212,7 @@ public class GeneralTab extends UITab {
 
     private void setComponentsEnabled(final boolean state) {
         this.serverAddress.setEnabled(state);
+        this.saveServerButton.setEnabled(state);
         this.serverVersion.setEnabled(state);
         this.viaProxyWindow.advancedTab.bindAddress.setEnabled(state);
         this.authMethod.setEnabled(state);

@@ -50,6 +50,7 @@ public class ViaProxyWindow extends JFrame {
     public final GeneralTab generalTab = new GeneralTab(this);
     public final AdvancedTab advancedTab = new AdvancedTab(this);
     public final AccountsTab accountsTab = new AccountsTab(this);
+    public final ServersListTab serversListTab = new ServersListTab(this);
     public final RealmsTab realmsTab = new RealmsTab(this);
     public final ConnectedPlayersTab connectedPlayersTab = new ConnectedPlayersTab(this);
     public final PluginsTab pluginsTab = new PluginsTab(this);

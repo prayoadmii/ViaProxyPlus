@@ -23,6 +23,7 @@ import com.google.gson.JsonObject;
 import net.lenni0451.reflect.stream.RStream;
 import git.prayoadmii.viaproxyplus.ViaProxy;
 import git.prayoadmii.viaproxyplus.saves.impl.AccountsSave;
+import git.prayoadmii.viaproxyplus.saves.impl.ServersSave;
 import git.prayoadmii.viaproxyplus.saves.impl.UISave;
 import git.prayoadmii.viaproxyplus.util.logging.Logger;
 
@@ -38,6 +39,7 @@ public class SaveManager {
     private static final Gson GSON = new Gson();
 
     public final AccountsSave accountsSave = new AccountsSave();
+    public final ServersSave serversSave = new ServersSave();
     public final UISave uiSave = new UISave();
 
     private final Map<String, JsonElement> unknownSaves = new HashMap<>();
@@ -54,6 +56,12 @@ public class SaveManager {
             reader.close();
 
             SaveMigrator.migrate(saveObject);
+
+            try {
+                this.serversSave.load();
+            } catch (Throwable e) {
+                Logger.LOGGER.error("Failed to load servers.dat", e);
+            }
 
             RStream
                     .of(this)
